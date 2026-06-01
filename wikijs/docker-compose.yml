@@ -1,0 +1,29 @@
+version: "3"
+services:
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: wiki
+      POSTGRES_PASSWORD: wikijsrocks
+      POSTGRES_USER: wikijs
+    restart: unless-stopped
+    volumes:
+      - /d/wikijs/data/postgre:/var/lib/postgresql/data
+
+  wiki:
+    image: ghcr.io/requarks/wiki:latest
+    depends_on:
+      - db
+    environment:
+      ADMIN_EMAIL: admin@blm.com
+      ADMIN_PASS: SuperAdmin123
+      DB_TYPE: postgres
+      DB_PORT: 5432
+      DB_HOST: db
+      DB_USER: wikijs
+      DB_PASS: wikijsrocks
+      DB_NAME: wiki
+    restart: unless-stopped
+    ports:
+      - "80:3000"
